@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cacao Zamora | Chocolate Artesanal</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:#f7f2e8;color:#3f281b}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font:inherit}
+    header{position:sticky;top:0;z-index:1000;background:#fffaf2;border-bottom:1px solid #eadfce}
+    .nav{max-width:1180px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand h2{font:600 21px Georgia,serif}.brand small{font-size:9px;letter-spacing:2px;color:#9d744c}
+    nav{display:flex;gap:26px;font-size:13px;color:#6f5c4d}
+    .cart-btn,.btn{border:0;border-radius:6px;cursor:pointer}
+    .cart-btn{background:#f1e7d8;padding:10px 14px;color:#4a2d1b}
+    .hero{min-height:500px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(44,19,7,.82),rgba(73,33,14,.5)),url("https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&w=1800&q=90") center/cover}
+    .hero-inner{max-width:1180px;width:100%;margin:auto;padding:70px 24px;color:white}
+    .eyebrow{font-size:11px;letter-spacing:3px;color:#e2ab69;margin-bottom:14px}
+    .hero h1{font:600 56px/1.08 Georgia,serif;max-width:700px;margin-bottom:20px}
+    .hero p{max-width:560px;line-height:1.7;color:#f0ded0;margin-bottom:25px}
+    .btn{display:inline-block;padding:13px 19px;background:#c88942;color:white;font-weight:700}
+    .btn.alt{background:rgba(255,255,255,.12);border:1px solid #fff;margin-left:8px}
+    .benefits{max-width:1180px;margin:-24px auto 0;padding:0 24px;position:relative;z-index:2}
+    .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .benefit{background:#fffdf8;border:1px solid #ebdfcf;padding:27px;border-radius:6px}
+    .benefit h3{font:600 18px Georgia,serif;margin:10px 0 7px}.benefit p{font-size:12px;line-height:1.6;color:#7f6a59}
+    .section{max-width:1180px;margin:auto;padding:76px 24px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}
+    .section-head h2{font:500 32px Georgia,serif}.section-head small{letter-spacing:2px;color:#967653}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .product{background:#fffaf3;border:1px solid #eadfce;border-radius:8px;overflow:hidden}
+    .product-img{height:250px;background:#eee;position:relative}.product-img img{width:100%;height:100%;object-fit:cover}
+    .badge{position:absolute;top:10px;left:10px;background:#fff7e9;padding:6px 9px;border-radius:4px;font-size:10px}
+    .product-body{padding:16px}.product-body h3{font:600 18px Georgia,serif;margin-bottom:6px}.product-body p{font-size:12px;line-height:1.5;color:#806c5e;min-height:36px}
+    .price-line{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.price{font-weight:800}
+    .add{background:#4b2b19;color:white;border:0;padding:9px 11px;border-radius:5px;cursor:pointer}
+    .empty{text-align:center;padding:55px 20px;color:#8a7563}
+    .story{background:#eee5d7}.story-grid{max-width:1180px;margin:auto;padding:72px 24px;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .story img{width:100%;height:390px;object-fit:cover;border-radius:8px}.story h2{font:500 40px Georgia,serif;margin-bottom:18px}.story p{line-height:1.8;color:#6c594b}
+    footer{background:#321b10;color:#ead9ca;padding:36px 24px;text-align:center;font-size:12px}
+    .drawer{position:fixed;top:0;right:-430px;width:390px;max-width:94%;height:100vh;background:#fffaf2;z-index:3000;box-shadow:-8px 0 30px rgba(0,0,0,.18);transition:.35s;padding:24px;overflow:auto}.drawer.open{right:0}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7dbc9;padding-bottom:16px}.drawer-head h2{font:600 25px Georgia,serif}.x{font-size:27px;cursor:pointer}
+    .cart-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid #eadfce}.cart-item button{border:0;background:transparent;color:#a64e45;cursor:pointer}
+    .total{font-weight:800;font-size:18px;margin:18px 0}
+    .checkout-form{display:grid;gap:10px;margin-top:20px}.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;padding:11px;border:1px solid #d9cab6;border-radius:6px;background:white}.checkout-form textarea{min-height:75px}
+    .full-btn{width:100%;padding:13px;background:#4b2917;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:700}
+    .notice{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);opacity:0;background:#321b10;color:white;padding:12px 18px;border-radius:6px;transition:.3s;z-index:5000}.notice.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:900px){nav{display:none}.hero h1{font-size:43px}.benefit-grid{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,1fr)}.story-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.hero h1{font-size:36px}.products{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;gap:8px}.product-img{height:320px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand"><h2>Cacao Zamora</h2><small>FINO DE AROMA</small></div>
+    <nav>
+      <a href="#inicio">Inicio</a><a href="#tienda">Tienda</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart(true)">🛍 Carrito (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="eyebrow">ZAMORA CHINCHIPE · ECUADOR</div>
+    <h1>Chocolate de cacao fino de aroma, miel natural y sacha inchi</h1>
+    <p>Elaboramos chocolate con ingredientes de la Amazonía ecuatoriana y una presentación elegante, práctica y auténtica.</p>
+    <a class="btn" href="#tienda">Ver la tienda</a>
+    <a class="btn alt" href="#proceso">Cómo lo hacemos</a>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefit-grid">
+    <article class="benefit"><div>🌿</div><h3>Cacao fino de aroma</h3><p>Seleccionado para obtener un sabor profundo y una experiencia auténtica.</p></article>
+    <article class="benefit"><div>🍯</div><h3>Miel natural</h3><p>Un ingrediente que aporta dulzura y complementa el perfil del chocolate.</p></article>
+    <article class="benefit"><div>🌱</div><h3>Sacha inchi</h3><p>Ingrediente amazónico que diferencia nuestra propuesta y conecta el producto con su origen.</p></article>
+  </div>
+</section>
+
+<section class="section" id="tienda">
+  <div class="section-head">
+    <div><small>NUESTROS PRODUCTOS</small><h2>Chocolates destacados</h2></div>
+    <span id="productCount"></span>
+  </div>
+  <div class="products" id="productsGrid"></div>
+</section>
+
+<section class="story" id="proceso">
+  <div class="story-grid">
+    <img src="https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1200&q=90" alt="Cacao">
+    <div>
+      <div class="eyebrow" style="color:#9a6d43">DE LA AMAZONÍA A TU MESA</div>
+      <h2>Elaborado desde el origen</h2>
+      <p>Nuestro concepto combina cacao de Zamora Chinchipe, miel natural y sacha inchi para crear una propuesta con identidad amazónica y una presentación pensada para consumidores actuales.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">Cacao Zamora · Zamora Chinchipe, Ecuador · © 2026</footer>
+
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h2>Tu carrito</h2><span class="x" onclick="toggleCart(false)">×</span></div>
+  <div id="cartItems"></div>
+  <div class="total">Total: $<span id="cartTotal">0.00</span></div>
+
+  <form class="checkout-form" id="orderForm">
+    <h3>Datos del pedido</h3>
+    <input id="customerName" placeholder="Nombre completo" required>
+    <input id="customerPhone" placeholder="Teléfono / WhatsApp" required>
+    <input id="customerEmail" type="email" placeholder="Correo (opcional)">
+    <input id="customerAddress" placeholder="Dirección de entrega">
+    <select id="paymentMethod">
+      <option>Contra entrega</option>
+      <option>Transferencia bancaria</option>
+      <option>Pago en tienda</option>
+    </select>
+    <textarea id="orderNotes" placeholder="Notas del pedido"></textarea>
+    <button class="full-btn" type="submit">Realizar pedido</button>
+  </form>
+</aside>
+
+<div class="notice" id="notice"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+  const db = window.supabaseClient;
+  let products = [];
+  let cart = JSON.parse(localStorage.getItem("cacaoCart") || "[]");
+
+  function money(v){ return Number(v || 0).toFixed(2); }
+
+  function notice(text){
+    const n=document.getElementById("notice");
+    n.textContent=text;n.classList.add("show");
+    setTimeout(()=>n.classList.remove("show"),2600);
+  }
+
+  async function loadProducts(){
+    const grid=document.getElementById("productsGrid");
+    grid.innerHTML='<div class="empty">Cargando productos...</div>';
+    const {data,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
+    if(error){
+      console.error(error);
+      grid.innerHTML='<div class="empty">No se pudieron cargar los productos. Revisa supabase-config.js y la configuración de Supabase.</div>';
+      return;
+    }
+    products=data || [];
+    document.getElementById("productCount").textContent=`${products.length} producto${products.length===1?"":"s"}`;
+    if(!products.length){grid.innerHTML='<div class="empty">Próximamente nuevos productos.</div>';return;}
+    grid.innerHTML=products.map(p=>`
+      <article class="product">
+        <div class="product-img">
+          ${p.badge?`<span class="badge">${escapeHtml(p.badge)}</span>`:""}
+          <img src="${p.image_url || 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=900&q=85'}" alt="${escapeHtml(p.name)}">
+        </div>
+        <div class="product-body">
+          <h3>${escapeHtml(p.name)}</h3>
+          <p>${escapeHtml(p.description || "")}</p>
+          <div class="price-line">
+            <span class="price">$${money(p.price)}</span>
+            <button class="add" onclick="addToCart('${p.id}')">Agregar</button>
+          </div>
+        </div>
+      </article>`).join("");
+  }
+
+  function escapeHtml(s){
+    return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  }
+
+  function addToCart(id){
+    const p=products.find(x=>x.id===id); if(!p)return;
+    const item=cart.find(x=>x.id===id);
+    if(item)item.qty+=1; else cart.push({id:p.id,name:p.name,price:Number(p.price),qty:1});
+    saveCart();renderCart();notice("Producto agregado al carrito");
+  }
+
+  function removeFromCart(id){cart=cart.filter(x=>x.id!==id);saveCart();renderCart();}
+  function saveCart(){localStorage.setItem("cacaoCart",JSON.stringify(cart));}
+  function toggleCart(open){document.getElementById("cartDrawer").classList.toggle("open",open);renderCart();}
+
+  function renderCart(){
+    document.getElementById("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);
+    const box=document.getElementById("cartItems");
+    if(!cart.length) box.innerHTML='<div class="empty">Tu carrito está vacío.</div>';
+    else box.innerHTML=cart.map(i=>`
+      <div class="cart-item">
+        <div><strong>${escapeHtml(i.name)}</strong><br><small>${i.qty} × $${money(i.price)}</small></div>
+        <button onclick="removeFromCart('${i.id}')">Eliminar</button>
+      </div>`).join("");
+    document.getElementById("cartTotal").textContent=money(cart.reduce((a,b)=>a+b.price*b.qty,0));
+  }
+
+  document.getElementById("orderForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!cart.length){notice("Agrega productos al carrito");return;}
+    const total=cart.reduce((a,b)=>a+b.price*b.qty,0);
+    const payload={
+      customer_name:document.getElementById("customerName").value.trim(),
+      customer_phone:document.getElementById("customerPhone").value.trim(),
+      customer_email:document.getElementById("customerEmail").value.trim(),
+      customer_address:document.getElementById("customerAddress").value.trim(),
+      payment_method:document.getElementById("paymentMethod").value,
+      notes:document.getElementById("orderNotes").value.trim(),
+      items:cart,
+      total
+    };
+    const btn=e.submitter;btn.disabled=true;btn.textContent="Enviando...";
+    const {error}=await db.from("orders").insert(payload);
+    btn.disabled=false;btn.textContent="Realizar pedido";
+    if(error){console.error(error);notice("No se pudo registrar el pedido");return;}
+    cart=[];saveCart();renderCart();e.target.reset();toggleCart(false);
+    notice("Pedido registrado correctamente");
+  });
+
+  async function registerView(){
+    try{
+      await db.from("page_views").insert({
+        page:location.pathname || "/",
+        user_agent:navigator.userAgent.slice(0,500)
+      });
+    }catch(e){console.warn(e);}
+  }
+
+  renderCart();
+  loadProducts();
+  registerView();
+</script>
+</body>
+</html>
